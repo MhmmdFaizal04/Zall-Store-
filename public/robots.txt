@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zallstore.vercel.app/sitemap-index.xml
+Sitemap: https://zall-store-ml.vercel.app/sitemap-index.xml
