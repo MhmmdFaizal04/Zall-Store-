@@ -1,0 +1,129 @@
+---
+interface Feature {
+    icon: string;
+    title: string;
+    desc: string;
+    color: string;
+}
+
+const features: Feature[] = [
+    {
+        icon: "bi-map-fill",
+        title: "Map Hack",
+        desc: "Lihat semua posisi musuh di map secara real-time tanpa ketahuan.",
+        color: "#2563EB",
+    },
+    {
+        icon: "bi-eye-fill",
+        title: "Drone View",
+        desc: "Perluas jangkauan pandangan untuk kontrol penuh terhadap battlefield.",
+        color: "#7C3AED",
+    },
+    {
+        icon: "bi-trophy-fill",
+        title: "Auto Win",
+        desc: "Tingkatkan win-rate secara signifikan di setiap pertandingan.",
+        color: "#059669",
+    },
+    {
+        icon: "bi-shield-fill-check",
+        title: "Anti Banned",
+        desc: "Sistem keamanan berlapis yang melindungi akun kamu dari deteksi.",
+        color: "#DC2626",
+    },
+    {
+        icon: "bi-arrow-repeat",
+        title: "Auto Update",
+        desc: "Cheat otomatis update mengikuti versi terbaru Mobile Legends.",
+        color: "#EA580C",
+    },
+    {
+        icon: "bi-headset",
+        title: "Support 24/7",
+        desc: "Tim support kami siap membantu kapan saja melalui WhatsApp.",
+        color: "#2563EB",
+    },
+];
+---
+
+<section class="section" id="fitur">
+    <div class="container">
+        <div class="mb-4" style="text-align:center;">
+            <span class="badge"><i class="bi bi-stars"></i> Fitur Unggulan</span
+            >
+        </div>
+        <h2 class="section-title">Fitur Cheat Terlengkap</h2>
+        <p class="section-subtitle">
+            Semua fitur yang kamu butuhkan untuk mendominasi Mobile Legends ada
+            di sini
+        </p>
+
+        <div class="features-grid">
+            {
+                features.map((feature) => (
+                    <div class="feature-card card-brutal">
+                        <div
+                            class="feature-icon"
+                            style={`background: ${feature.color}15; color: ${feature.color};`}
+                        >
+                            <i class={`bi ${feature.icon}`} />
+                        </div>
+                        <h3 class="feature-title">{feature.title}</h3>
+                        <p class="feature-desc">{feature.desc}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-6);
+    }
+
+    .feature-card {
+        text-align: center;
+        padding: var(--spacing-8) var(--spacing-6);
+    }
+
+    .feature-icon {
+        width: 64px;
+        height: 64px;
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-brutal-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto var(--spacing-4);
+        font-size: 1.75rem;
+    }
+
+    .feature-title {
+        font-size: var(--font-size-xl);
+        font-weight: 800;
+        margin-bottom: var(--spacing-2);
+        color: var(--color-text);
+    }
+
+    .feature-desc {
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .features-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>

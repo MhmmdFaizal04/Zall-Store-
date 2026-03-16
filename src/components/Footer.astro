@@ -1,0 +1,225 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="footer-logo">
+                    <img
+                        src="/logo.png"
+                        alt="Zall Store"
+                        class="footer-brand-img"
+                    />
+                    <span>Zall Store</span>
+                </a>
+                <p class="footer-desc">
+                    Penyedia key cheat Mobile Legends terpercaya dengan fitur
+                    premium dan support 24/7.
+                </p>
+                <div class="footer-socials">
+                    <a
+                        href="https://wa.me/62895401426305"
+                        class="social-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp"
+                    >
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Telegram">
+                        <i class="bi bi-telegram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="footer-heading">Link Cepat</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#fitur">Fitur</a></li>
+                    <li><a href="#produk">Produk</a></li>
+                    <li><a href="#cara-order">Cara Order</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="footer-heading">Informasi</h4>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li>
+                        <a
+                            href="https://wa.me/62895401426305"
+                            target="_blank"
+                            rel="noopener noreferrer">Kontak Admin</a
+                        >
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="footer-heading">Pembayaran</h4>
+                <div class="payment-badges">
+                    <span class="payment-badge"
+                        ><i class="bi bi-qr-code-scan"></i> QRIS</span
+                    >
+                    <span class="payment-badge"
+                        ><i class="bi bi-wallet2"></i> E-Wallet</span
+                    >
+                    <span class="payment-badge"
+                        ><i class="bi bi-bank"></i> Bank</span
+                    >
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; {currentYear} Zall Store. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background: var(--color-black);
+        color: var(--color-white);
+        padding: var(--spacing-16) 0 var(--spacing-6);
+        border-top: var(--border);
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: var(--spacing-8);
+        margin-bottom: var(--spacing-10);
+    }
+
+    .footer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        font-size: var(--font-size-xl);
+        font-weight: 800;
+        color: var(--color-white);
+        margin-bottom: var(--spacing-4);
+    }
+
+    .footer-brand-img {
+        height: 36px;
+        width: 36px;
+        object-fit: contain;
+        background: var(--color-white);
+        border: 2px solid var(--color-black);
+        border-radius: var(--radius-md);
+        padding: 4px;
+    }
+
+    .footer-desc {
+        font-size: var(--font-size-sm);
+        color: #94a3b8;
+        line-height: 1.7;
+        margin-bottom: var(--spacing-4);
+        max-width: 300px;
+    }
+
+    .footer-socials {
+        display: flex;
+        gap: var(--spacing-3);
+    }
+
+    .social-link {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: var(--radius-md);
+        color: var(--color-white);
+        font-size: 1.1rem;
+        transition: var(--transition);
+    }
+
+    .social-link:hover {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        transform: translateY(-2px);
+    }
+
+    .footer-heading {
+        font-size: var(--font-size-sm);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: var(--spacing-4);
+        color: var(--color-white);
+    }
+
+    .footer-links ul {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+    }
+
+    .footer-links a {
+        font-size: var(--font-size-sm);
+        color: #94a3b8;
+        transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+        color: var(--color-white);
+        padding-left: 4px;
+    }
+
+    .payment-badges {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+    }
+
+    .payment-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        padding: var(--spacing-2) var(--spacing-3);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        color: #94a3b8;
+    }
+
+    .footer-bottom {
+        padding-top: var(--spacing-6);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+    }
+
+    .footer-bottom p {
+        font-size: var(--font-size-sm);
+        color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+        .footer-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-brand {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .footer-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

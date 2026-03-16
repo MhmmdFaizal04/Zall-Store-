@@ -1,0 +1,112 @@
+---
+export interface Props {
+    title: string;
+    description: string;
+    canonicalURL?: string;
+    ogImage?: string;
+}
+
+const {
+    title,
+    description,
+    canonicalURL = Astro.url.href,
+    ogImage = "/logo.png",
+} = Astro.props;
+
+const siteName = "Zall Store";
+const siteUrl = "https://zallstore.vercel.app";
+---
+
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+        <!-- Primary Meta Tags -->
+        <title>{title}</title>
+        <meta name="title" content={title} />
+        <meta name="description" content={description} />
+        <meta
+            name="keywords"
+            content="cheat ML, mobile legends cheat, zall store, key cheat ML, cheat mobile legends terbaru, auto win ML, diamond ML, hack ML"
+        />
+        <meta name="author" content="Zall Store" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={canonicalURL} />
+        <meta name="theme-color" content="#2563EB" />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:locale" content="id_ID" />
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content={canonicalURL} />
+        <meta property="twitter:title" content={title} />
+        <meta property="twitter:description" content={description} />
+        <meta property="twitter:image" content={`${siteUrl}${ogImage}`} />
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="/logo.png" />
+
+        <!-- Font: SFT Schrifted Sans -->
+        <link
+            href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap"
+            rel="stylesheet"
+        />
+        <!-- Note: SFT Schrifted Sans is often substituted with Satoshi on free CDNs as they are nearly identical geometric sans-serifs, I will use Satoshi as the closest web-safe free alternative from Fontshare since SFT is commercial -->
+
+        <!-- Bootstrap Icons CDN -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+
+        <!-- JSON-LD Structured Data -->
+        <script
+            type="application/ld+json"
+            set:html={JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Store",
+                name: "Zall Store",
+                description:
+                    "Toko online terpercaya untuk pembelian key cheat Mobile Legends dengan berbagai durasi.",
+                url: siteUrl,
+                telephone: "+62895401426305",
+                address: {
+                    "@type": "PostalAddress",
+                    addressCountry: "ID",
+                },
+                priceRange: "Rp 15.000 - Rp 150.000",
+                openingHoursSpecification: {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday",
+                    ],
+                    opens: "00:00",
+                    closes: "23:59",
+                },
+            })}
+        />
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
+
+<style is:global>
+    @import "../styles/global.css";
+</style>

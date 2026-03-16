@@ -1,0 +1,262 @@
+---
+interface Product {
+    duration: number;
+    price: number;
+    popular?: boolean;
+    features: string[];
+}
+
+const products: Product[] = [
+    {
+        duration: 3,
+        price: 30000,
+        features: ["Map Hack", "Drone View", "Auto Win", "Anti Banned"],
+    },
+    {
+        duration: 5,
+        price: 45000,
+        features: [
+            "Map Hack",
+            "Drone View",
+            "Auto Win",
+            "Anti Banned",
+            "Auto Update",
+        ],
+    },
+    {
+        duration: 7,
+        price: 60000,
+        popular: true,
+        features: [
+            "Map Hack",
+            "Drone View",
+            "Auto Win",
+            "Anti Banned",
+            "Auto Update",
+            "Support Prioritas",
+        ],
+    },
+    {
+        duration: 15,
+        price: 80000,
+        features: [
+            "Semua Fitur",
+            "Support Prioritas",
+            "Garansi Replace",
+            "Update Eksklusif",
+        ],
+    },
+    {
+        duration: 30,
+        price: 100000,
+        features: [
+            "Semua Fitur",
+            "Support VIP",
+            "Garansi Replace",
+            "Update Eksklusif",
+            "Bonus Skin Tool",
+        ],
+    },
+];
+
+function formatPrice(price: number): string {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0,
+    }).format(price);
+}
+---
+
+<section class="section" id="produk">
+    <div class="container">
+        <div class="mb-4" style="text-align:center;">
+            <span class="badge badge-primary"
+                ><i class="bi bi-bag-fill"></i> Pilih Paket</span
+            >
+        </div>
+        <h2 class="section-title">Pilih Durasi Key</h2>
+        <p class="section-subtitle">
+            Pilih paket yang sesuai dengan kebutuhanmu. Semua paket dilengkapi
+            fitur premium.
+        </p>
+
+        <div class="products-grid">
+            {
+                products.map((product) => (
+                    <div
+                        class={`product-card card-brutal ${product.popular ? "product-popular" : ""}`}
+                    >
+                        {product.popular && (
+                            <div class="popular-badge">
+                                <i class="bi bi-fire" /> Terlaris
+                            </div>
+                        )}
+                        <div class="product-duration">
+                            <span class="duration-number">
+                                {product.duration}
+                            </span>
+                            <span class="duration-label">Hari</span>
+                        </div>
+                        <div class="product-price">
+                            {formatPrice(product.price)}
+                        </div>
+                        <ul class="product-features">
+                            {product.features.map((feature) => (
+                                <li class="product-feature-item">
+                                    <i class="bi bi-check-circle-fill" />
+                                    <span>{feature}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <a
+                            href={`/checkout?duration=${product.duration}&price=${product.price}`}
+                            class={`btn ${product.popular ? "btn-primary" : "btn-secondary"} btn-block`}
+                            id={`buy-btn-${product.duration}`}
+                        >
+                            <i class="bi bi-bag-fill" /> Beli Sekarang
+                        </a>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--spacing-5);
+        align-items: start;
+    }
+
+    .product-card {
+        padding: var(--spacing-6);
+        text-align: center;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+    }
+
+    .product-popular {
+        background: var(--color-primary);
+        color: var(--color-white);
+        transform: scale(1.05);
+        z-index: 2;
+        box-shadow: 8px 8px 0px var(--color-black);
+    }
+
+    .product-popular:hover {
+        transform: scale(1.05) translate(-2px, -2px);
+    }
+
+    .popular-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--color-secondary);
+        color: var(--color-black);
+        font-size: var(--font-size-xs);
+        font-weight: 800;
+        padding: var(--spacing-1) var(--spacing-4);
+        border: 2px solid var(--color-black);
+        border-radius: var(--radius-full);
+        box-shadow: var(--shadow-brutal-sm);
+        white-space: nowrap;
+    }
+
+    .product-duration {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .duration-number {
+        font-size: var(--font-size-5xl);
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .duration-label {
+        font-size: var(--font-size-lg);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.8;
+    }
+
+    .product-price {
+        font-size: var(--font-size-xl);
+        font-weight: 800;
+        padding: var(--spacing-2) 0;
+        border-top: 2px dashed currentColor;
+        border-bottom: 2px dashed currentColor;
+        opacity: 0.9;
+    }
+
+    .product-features {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+        text-align: left;
+        flex: 1;
+    }
+
+    .product-feature-item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+    }
+
+    .product-feature-item i {
+        color: #22c55e;
+        flex-shrink: 0;
+    }
+
+    .product-popular .product-feature-item i {
+        color: var(--color-secondary);
+    }
+
+    .product-popular .btn-primary {
+        background: var(--color-secondary);
+        color: var(--color-black);
+    }
+
+    .product-popular .btn-primary:hover {
+        background: var(--color-secondary-dark);
+    }
+
+    @media (max-width: 1100px) {
+        .products-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .product-popular {
+            transform: scale(1);
+        }
+
+        .product-popular:hover {
+            transform: translate(-2px, -2px);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .products-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 500px) {
+        .products-grid {
+            grid-template-columns: 1fr;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+    }
+</style>

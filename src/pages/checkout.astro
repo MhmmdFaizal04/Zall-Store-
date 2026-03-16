@@ -1,0 +1,336 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "Checkout - Zall Store | Pembayaran Key Cheat ML";
+const description =
+    "Halaman checkout Zall Store. Isi data, bayar via QRIS, dan terima key cheat Mobile Legends secara instan.";
+---
+
+<Layout title={title} description={description}>
+    <Navbar />
+    <main class="checkout-page">
+        <div class="container">
+            <div class="checkout-header">
+                <a href="/" class="btn btn-white btn-sm" id="back-home">
+                    <i class="bi bi-arrow-left"></i> Kembali
+                </a>
+                <h1 class="checkout-title">Checkout</h1>
+                <p class="checkout-subtitle">
+                    Lengkapi data di bawah untuk memproses pesananmu
+                </p>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Form Section -->
+                <div class="checkout-form-section">
+                    <div class="card-brutal">
+                        <h2 class="form-section-title">
+                            <i class="bi bi-person-fill"></i> Data Pembeli
+                        </h2>
+
+                        <form id="checkout-form" novalidate>
+                            <div class="form-group">
+                                <label class="form-label" for="nama"
+                                    >Nama Lengkap *</label
+                                >
+                                <input
+                                    type="text"
+                                    class="form-input"
+                                    id="nama"
+                                    name="nama"
+                                    placeholder="Masukkan nama lengkap"
+                                    required
+                                />
+                                <div class="form-error" id="nama-error">
+                                    Nama wajib diisi
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="id-ml"
+                                    >ID Mobile Legends *</label
+                                >
+                                <input
+                                    type="text"
+                                    class="form-input"
+                                    id="id-ml"
+                                    name="id-ml"
+                                    placeholder="Contoh: 123456789 (1234)"
+                                    required
+                                />
+                                <div class="form-error" id="id-ml-error">
+                                    ID ML wajib diisi
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="whatsapp"
+                                    >Nomor WhatsApp *</label
+                                >
+                                <input
+                                    type="tel"
+                                    class="form-input"
+                                    id="whatsapp"
+                                    name="whatsapp"
+                                    placeholder="Contoh: 08123456789"
+                                    required
+                                />
+                                <div class="form-error" id="whatsapp-error">
+                                    Nomor WhatsApp wajib diisi
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="email"
+                                    >Email (Opsional)</label
+                                >
+                                <input
+                                    type="email"
+                                    class="form-input"
+                                    id="email"
+                                    name="email"
+                                    placeholder="email@example.com"
+                                />
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Summary & Payment -->
+                <div class="checkout-summary-section">
+                    <!-- Order Summary -->
+                    <div class="card-brutal summary-card">
+                        <h2 class="form-section-title">
+                            <i class="bi bi-receipt"></i> Ringkasan Pesanan
+                        </h2>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span>Produk</span>
+                                <span class="font-bold"
+                                    >Zall Store Premium Cheat</span
+                                >
+                            </div>
+                            <div class="summary-row">
+                                <span>Durasi</span>
+                                <span class="font-bold" id="summary-duration"
+                                    >-</span
+                                >
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row summary-total">
+                                <span>Total</span>
+                                <span
+                                    class="font-bold text-primary"
+                                    id="summary-price">-</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QRIS Payment -->
+                    <div class="card-brutal qris-card">
+                        <h2 class="form-section-title">
+                            <i class="bi bi-qr-code-scan"></i> Scan QRIS untuk Bayar
+                        </h2>
+                        <div class="qris-container">
+                            <div class="qris-image-wrapper">
+                                <img
+                                    src="/qris.jpg"
+                                    alt="QRIS Zall Store"
+                                    class="qris-image"
+                                    id="qris-image"
+                                />
+                            </div>
+                            <div class="qris-info">
+                                <div class="qris-info-item">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <span
+                                        >Scan dengan e-wallet atau mobile
+                                        banking</span
+                                    >
+                                </div>
+                                <div class="qris-info-item">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <span>GoPay, OVO, DANA, ShopeePay, dll</span
+                                    >
+                                </div>
+                                <div class="qris-info-item">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <span>Transfer sesuai total pesanan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checkout Button -->
+                    <button
+                        type="button"
+                        class="btn btn-primary btn-lg btn-block checkout-btn"
+                        id="checkout-btn"
+                    >
+                        <i class="bi bi-whatsapp"></i> Konfirmasi Pembayaran via WhatsApp
+                    </button>
+
+                    <p class="checkout-note">
+                        <i class="bi bi-info-circle"></i>
+                        Setelah klik tombol di atas, kamu akan diarahkan ke WhatsApp
+                        admin untuk konfirmasi pembayaran dan menerima key.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <Footer />
+</Layout>
+
+<style>
+    .checkout-page {
+        padding-top: 100px;
+        padding-bottom: var(--spacing-16);
+        min-height: 100vh;
+    }
+
+    .checkout-header {
+        margin-bottom: var(--spacing-10);
+    }
+
+    .checkout-title {
+        font-size: var(--font-size-4xl);
+        font-weight: 800;
+        margin-top: var(--spacing-4);
+        margin-bottom: var(--spacing-2);
+    }
+
+    .checkout-subtitle {
+        font-size: var(--font-size-lg);
+        color: var(--color-text-muted);
+    }
+
+    .checkout-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-8);
+        align-items: start;
+    }
+
+    .form-section-title {
+        font-size: var(--font-size-xl);
+        font-weight: 800;
+        margin-bottom: var(--spacing-6);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        color: var(--color-text);
+    }
+
+    .form-section-title i {
+        color: var(--color-primary);
+    }
+
+    .checkout-summary-section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-6);
+    }
+
+    /* Summary Card */
+    .summary-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-3);
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: var(--font-size-sm);
+    }
+
+    .summary-divider {
+        height: 2px;
+        background: var(--color-border);
+        margin: var(--spacing-2) 0;
+    }
+
+    .summary-total {
+        font-size: var(--font-size-lg);
+    }
+
+    .summary-total .text-primary {
+        font-size: var(--font-size-2xl);
+    }
+
+    /* QRIS */
+    .qris-container {
+        text-align: center;
+    }
+
+    .qris-image-wrapper {
+        background: var(--color-white);
+        border: var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-brutal-sm);
+        padding: var(--spacing-4);
+        display: inline-block;
+        margin-bottom: var(--spacing-4);
+    }
+
+    .qris-image {
+        max-width: 220px;
+        width: 100%;
+        height: auto;
+    }
+
+    .qris-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2);
+        text-align: left;
+    }
+
+    .qris-info-item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-2);
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+    }
+
+    .qris-info-item i {
+        color: #22c55e;
+        flex-shrink: 0;
+    }
+
+    /* Checkout Button */
+    .checkout-btn {
+        animation: pulse-glow 2s ease-in-out infinite;
+        font-size: var(--font-size-lg) !important;
+        padding: var(--spacing-5) var(--spacing-8) !important;
+    }
+
+    .checkout-note {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        text-align: center;
+        display: flex;
+        align-items: start;
+        gap: var(--spacing-2);
+        margin-top: var(--spacing-2);
+    }
+
+    .checkout-note i {
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    @media (max-width: 768px) {
+        .checkout-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script src="../scripts/checkout.ts"></script>

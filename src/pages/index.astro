@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import ProductCards from "../components/ProductCards.astro";
+import HowToOrder from "../components/HowToOrder.astro";
+import FAQ from "../components/FAQ.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "Zall Store - Cheat Mobile Legends #1 Terpercaya | Anti Banned";
+const description =
+	"Beli key cheat Mobile Legends premium di Zall Store. Fitur Map Hack, Drone View, Auto Win, Anti Banned. Tersedia durasi 3, 5, 7, 15, 30 hari. Pembayaran mudah via QRIS.";
+---
+
+<Layout title={title} description={description}>
+	<Navbar />
+	<main>
+		<Hero />
+		<Features />
+		<ProductCards />
+		<HowToOrder />
+		<FAQ />
+	</main>
+	<Footer />
+</Layout>

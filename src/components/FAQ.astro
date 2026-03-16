@@ -1,0 +1,157 @@
+---
+const faqs = [
+    {
+        q: "Apakah cheat ini aman dan anti banned?",
+        a: "Ya, cheat kami menggunakan sistem keamanan berlapis yang terus diupdate mengikuti patch terbaru Mobile Legends. Tingkat keamanan mencapai 99.9%.",
+    },
+    {
+        q: "Bagaimana cara aktivasi key?",
+        a: "Setelah menerima key via WhatsApp, buka aplikasi cheat, masuk ke menu aktivasi, dan paste key yang diberikan. Aktivasi instan!",
+    },
+    {
+        q: "Apakah bisa refund jika tidak work?",
+        a: "Kami menyediakan garansi replace key jika cheat tidak berfungsi. Hubungi admin via WhatsApp untuk proses replace.",
+    },
+    {
+        q: "Metode pembayaran apa saja yang tersedia?",
+        a: "Saat ini kami menerima pembayaran via QRIS yang bisa di-scan menggunakan semua e-wallet dan mobile banking (GoPay, OVO, DANA, ShopeePay, dll).",
+    },
+    {
+        q: "Berapa lama proses pengiriman key?",
+        a: "Key dikirim secara manual setelah pembayaran dikonfirmasi. Biasanya dalam 1-15 menit pada jam operasional (08:00 - 23:00 WIB).",
+    },
+    {
+        q: "Apakah cheat support semua device?",
+        a: "Cheat kami support untuk Android (non-root). Untuk detailnya hubungi admin kami via WhatsApp.",
+    },
+];
+---
+
+<section class="section faq-section" id="faq">
+    <div class="container">
+        <div class="mb-4" style="text-align:center;">
+            <span class="badge badge-primary"
+                ><i class="bi bi-question-circle-fill"></i> FAQ</span
+            >
+        </div>
+        <h2 class="section-title">Pertanyaan Umum</h2>
+        <p class="section-subtitle">
+            Temukan jawaban atas pertanyaan yang sering ditanyakan
+        </p>
+
+        <div class="faq-list">
+            {
+                faqs.map((faq, index) => (
+                    <div class="faq-item card-brutal" id={`faq-item-${index}`}>
+                        <button
+                            class="faq-question"
+                            id={`faq-btn-${index}`}
+                            aria-expanded="false"
+                            aria-controls={`faq-answer-${index}`}
+                        >
+                            <span class="faq-q-text">{faq.q}</span>
+                            <i class="bi bi-plus-lg faq-icon" />
+                        </button>
+                        <div class="faq-answer" id={`faq-answer-${index}`}>
+                            <p>{faq.a}</p>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .faq-section {
+        background: var(--color-bg-alt);
+    }
+
+    .faq-list {
+        max-width: 750px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+    }
+
+    .faq-item {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .faq-question {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-4);
+        padding: var(--spacing-5) var(--spacing-6);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: var(--font-family);
+        font-size: var(--font-size-base);
+        font-weight: 700;
+        color: var(--color-text);
+        text-align: left;
+    }
+
+    .faq-icon {
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-bg);
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-full);
+    }
+
+    .faq-item.active .faq-icon {
+        transform: rotate(45deg);
+        background: var(--color-primary);
+        color: var(--color-white);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 200px;
+    }
+
+    .faq-answer p {
+        padding: 0 var(--spacing-6) var(--spacing-5);
+        font-size: var(--font-size-sm);
+        color: var(--color-text-muted);
+        line-height: 1.7;
+    }
+</style>
+
+<script>
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const item = btn.closest(".faq-item");
+            const isActive = item?.classList.contains("active");
+
+            // Close all
+            document
+                .querySelectorAll(".faq-item")
+                .forEach((el) => el.classList.remove("active"));
+
+            // Toggle current
+            if (!isActive) {
+                item?.classList.add("active");
+            }
+        });
+    });
+</script>

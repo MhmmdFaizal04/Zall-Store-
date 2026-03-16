@@ -1,0 +1,150 @@
+---
+const steps = [
+    {
+        number: "01",
+        icon: "bi-bag-fill",
+        title: "Pilih Paket",
+        desc: "Pilih durasi key cheat yang sesuai kebutuhanmu (3–30 hari).",
+        color: "#2563EB",
+    },
+    {
+        number: "02",
+        icon: "bi-pencil-square",
+        title: "Isi Data",
+        desc: "Isi formulir dengan ID ML, nama, dan nomor WhatsApp kamu.",
+        color: "#FACC15",
+    },
+    {
+        number: "03",
+        icon: "bi-qr-code-scan",
+        title: "Bayar via QRIS",
+        desc: "Scan QRIS yang tersedia dan lakukan pembayaran.",
+        color: "#059669",
+    },
+    {
+        number: "04",
+        icon: "bi-whatsapp",
+        title: "Konfirmasi WA",
+        desc: "Klik tombol konfirmasi, otomatis diarahkan ke WhatsApp admin.",
+        color: "#25D366",
+    },
+    {
+        number: "05",
+        icon: "bi-key-fill",
+        title: "Terima Key",
+        desc: "Admin akan mengirimkan key cheat setelah verifikasi pembayaran.",
+        color: "#DC2626",
+    },
+];
+---
+
+<section class="section cara-order-section" id="cara-order">
+    <div class="container">
+        <div class="mb-4" style="text-align:center;">
+            <span class="badge"><i class="bi bi-list-ol"></i> Panduan</span>
+        </div>
+        <h2 class="section-title">Cara Order</h2>
+        <p class="section-subtitle">
+            Proses pembelian super mudah dan cepat, hanya butuh 5 langkah!
+        </p>
+
+        <div class="steps-container">
+            {
+                steps.map((step, index) => (
+                    <div
+                        class="step-card card-brutal"
+                        style={`animation-delay: ${index * 0.1}s;`}
+                    >
+                        <div
+                            class="step-number"
+                            style={`background: ${step.color}; color: white;`}
+                        >
+                            {step.number}
+                        </div>
+                        <div class="step-icon" style={`color: ${step.color};`}>
+                            <i class={`bi ${step.icon}`} />
+                        </div>
+                        <h3 class="step-title">{step.title}</h3>
+                        <p class="step-desc">{step.desc}</p>
+                        {index < steps.length - 1 && (
+                            <div class="step-arrow">
+                                <i class="bi bi-arrow-right" />
+                            </div>
+                        )}
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .cara-order-section {
+        background: var(--color-white);
+        border-top: var(--border);
+        border-bottom: var(--border);
+    }
+
+    .steps-container {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--spacing-4);
+        position: relative;
+    }
+
+    .step-card {
+        text-align: center;
+        padding: var(--spacing-6) var(--spacing-4);
+        position: relative;
+        background: var(--color-bg);
+    }
+
+    .step-number {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: var(--font-size-xs);
+        font-weight: 800;
+        padding: var(--spacing-1) var(--spacing-3);
+        border: 2px solid var(--color-black);
+        border-radius: var(--radius-full);
+        box-shadow: var(--shadow-brutal-sm);
+    }
+
+    .step-icon {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-3);
+        margin-top: var(--spacing-2);
+    }
+
+    .step-title {
+        font-size: var(--font-size-base);
+        font-weight: 800;
+        margin-bottom: var(--spacing-2);
+    }
+
+    .step-desc {
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        line-height: 1.5;
+    }
+
+    .step-arrow {
+        display: none;
+    }
+
+    @media (max-width: 900px) {
+        .steps-container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .steps-container {
+            grid-template-columns: 1fr;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+    }
+</style>
